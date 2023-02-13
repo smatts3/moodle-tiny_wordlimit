@@ -29,6 +29,7 @@ use tiny_wordlimit\wordlimit;
  * @copyright  2023 University of Graz
  * @author     André Menrath <andre.menrath@uni-graz.at>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @SuppressWarnings(PHPMD)
  */
 class plugininfo extends plugin implements plugin_with_configuration {
     /**
