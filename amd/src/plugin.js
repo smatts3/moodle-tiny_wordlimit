@@ -25,30 +25,31 @@ import {getTinyMCE} from 'editor_tiny/loader';
 import {getPluginMetadata} from 'editor_tiny/utils';
 
 import {component, pluginName} from './common';
-import {setupWordLimit} from './setup';
+import {setupWordLimit} from './wordlimit';
 import * as Options from './options';
 
 /**
  * This is the entry point for the javascript of tinymce editor plugins in moodle.
  */
+// eslint-disable-next-line no-async-promise-executor
 export default new Promise(async(resolve) => {
-    const [
-        tinyMCE,
-        pluginMetadata
-    ] = await Promise.all([
+    const [tinyMCE, pluginMetadata] = await Promise.all([
         getTinyMCE(),
         getPluginMetadata(component, pluginName),
     ]);
 
-    tinyMCE.PluginManager.add(`${component}/plugin`, (editor) => {
+    // Note: The PluginManager.add function does not accept a Promise.
+    // Any asynchronous code must be run before this point.
+    tinyMCE.PluginManager.add(pluginName, (editor) => {
         // Register options.
         Options.register(editor);
 
+        // Setup the wordlimit indicator in the status bar.
         setupWordLimit(editor);
 
         return pluginMetadata;
     });
 
-    // Resolve the Wordlimit Plugin and include configuration.
     resolve(pluginName);
 });
+

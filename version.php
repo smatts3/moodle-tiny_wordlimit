@@ -25,8 +25,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2023020600;
+$plugin->version   = 2023120100;
 $plugin->requires  = 2022111100;
 $plugin->component = 'tiny_wordlimit';
-$plugin->release   = '1.0.0';
+$plugin->release   = '1.0.1';
 $plugin->maturity  = MATURITY_STABLE;
+$plugin->supported = [402, 403];

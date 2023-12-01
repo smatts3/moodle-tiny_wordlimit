@@ -29,22 +29,21 @@ use tiny_wordlimit\wordlimit;
  * @copyright  2023 University of Graz
  * @author     André Menrath <andre.menrath@uni-graz.at>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @SuppressWarnings(PHPMD)
  */
 class plugininfo extends plugin implements plugin_with_configuration {
     /**
      * Whether the plugin is enabled.
      *
-     * @param context $context The context that the editor is used within
-     * @param array   $options The options passed in when requesting the editor
-     * @param array   $fpoptions The filepicker options passed in when requesting the editor
-     * @param editor  $editor The editor instance in which the plugin is initialised
-     * @return boolean
+     * @param context|null $context The context that the editor is used within
+     * @param array $options The options passed in when requesting the editor
+     * @param array $fpoptions The filepicker options passed in when requesting the editor
+     * @param editor|null $editor The editor instance in which the plugin is initialised
+     * @return bool
      */
     public static function is_enabled(
-        context $context,
-        array $options,
-        array $fpoptions,
+        context $context = null,
+        array $options = [],
+        array $fpoptions = [],
         ?editor $editor = null
     ): bool {
         // Disabled if:
@@ -58,14 +57,14 @@ class plugininfo extends plugin implements plugin_with_configuration {
      * @param context $context The context that the editor is used within
      * @param array   $options The options passed in when requesting the editor
      * @param array   $fpoptions The filepicker options passed in when requesting the editor
-     * @param editor  $editor The editor instance in which the plugin is initialised
+     * @param editor|null  $editor The editor instance in which the plugin is initialised
      * @return array  $configuration object containing the wordlimit(s)
      */
     public static function get_plugin_configuration_for_context(
         context $context,
         array $options,
         array $fpoptions,
-        ?\editor_tiny\editor $editor = null
+        ?editor $editor = null
     ): array {
         $configuration = [];
 
