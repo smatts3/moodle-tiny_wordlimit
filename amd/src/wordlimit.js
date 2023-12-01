@@ -30,9 +30,9 @@ import {getWordLimit} from './options';
 const UPDATE_WORDCOUNT_STATUS_DELAY = 500;
 
 export const setupWordLimit = (editor) => {
+    // The editor options are available at the moment the construction of the editor begins.
     const wordLimit = getWordLimit(editor);
     if (wordLimit) {
-        addWordLimitElement(editor, wordLimit);
         registerWordLimitEvents(editor, wordLimit);
     }
 };
@@ -47,11 +47,11 @@ const registerWordLimitEvents = (editor, wordLimit) => {
     const tinymceUtilDelay = window.tinymce.util.Tools.resolve('tinymce.util.Delay');
 
     editor.on('init', () => {
+        addWordLimitElement(editor, wordLimit);
         tinymceUtilDelay.setEditorTimeout(
             editor, () => {
                 editor.on('SetContent BeforeAddUndo Undo Redo ViewUpdate keyup', updateWordCountAlertWithDelay.throttle);
             }, 0);
-
         editor.on('remove', updateWordCountAlertWithDelay.cancel);
         updateWordCountAlert(editor, wordLimit);
     });
