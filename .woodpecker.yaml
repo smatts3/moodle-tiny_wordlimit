@@ -31,81 +31,82 @@ steps:
       - NVM_DIR=/root/.nvm
 
   - name: PHP Lint
-    group: test
+    depends_on: Initialize moodle-plugin-ci
     image: *moodle_image
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
       - moodle-plugin-ci phplint
 
   - name: PHP Copy/Paste Detector
-    group: test
+    depends_on: Initialize moodle-plugin-ci
     image: *moodle_image
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
       - moodle-plugin-ci phpcpd
 
   - name: PHP Mess Detector
-    group: test
+    depends_on: Initialize moodle-plugin-ci
     image: *moodle_image
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
       - moodle-plugin-ci phpmd
 
   - name: Moodle Code Checker
-    group: test
+    depends_on: Initialize moodle-plugin-ci
     image: *moodle_image
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
       - moodle-plugin-ci codechecker --max-warnings 0
 
   - name: Moodle PHPDoc Checker
-    group: test
+    depends_on: Initialize moodle-plugin-ci
     image: *moodle_image
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
       - moodle-plugin-ci phpdoc --max-warnings 0
 
   - name: Validating
-    group: test
+    depends_on: Initialize moodle-plugin-ci
     image: *moodle_image
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
       - moodle-plugin-ci validate
 
   - name: Check upgrade savepoints
-    group: test
+    depends_on: Initialize moodle-plugin-ci
     image: *moodle_image
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
       - moodle-plugin-ci savepoints
 
   - name: Mustache Lint
-    group: test
+    depends_on: Initialize moodle-plugin-ci
     image: *moodle_image
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
       - moodle-plugin-ci mustache
 
   - name: Grunt
-    group: test
+    depends_on: Initialize moodle-plugin-ci
     image: *moodle_image
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - npm i npx
       - moodle-plugin-ci grunt --max-lint-warnings 0
 
   - name: PHPUnit tests
-    group: test
+    depends_on: Initialize moodle-plugin-ci
     image: *moodle_image
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
       - moodle-plugin-ci phpunit --fail-on-warning
 
   - name: Behat features
-    group: test
+    depends_on: Initialize moodle-plugin-ci
     image: *moodle_image
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-      - moodle-plugin-ci behat --profile chrome --suite mehelid
+      - moodle-plugin-ci behat --profile chrome
 
 services:
   postgres:
@@ -113,3 +114,5 @@ services:
     environment:
       - POSTGRES_USER=postgres
       - POSTGRES_HOST_AUTH_METHOD=trust
+  selenium:
+    image: selenium/standalone-chrome:3
