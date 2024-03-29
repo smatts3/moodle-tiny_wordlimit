@@ -27,6 +27,9 @@ steps:
       - chmod u+x ci/bin/moodle-plugin-ci
       # Initialize moodle-plugin-ci
       - moodle-plugin-ci install --plugin $CI_WORKSPACE --db-type=pgsql --db-host=postgres
+      - moodle-plugin-ci grunt --max-lint-warnings 0
+      - moodle-plugin-ci behat --profile chrome
+
     environment:
       - NVM_DIR=/root/.nvm
 
@@ -86,15 +89,15 @@ steps:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
       - moodle-plugin-ci mustache
 
-  - name: Grunt
-    depends_on: Initialize moodle-plugin-ci
-    image: *moodle_image
-    commands:
-      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-      - export PATH="/root/.nvm/versions/node/v20.12.0/bin:$PATH"
-      - /root/.nvm/versions/node/v20.12.0/bin/npx -v
-      - npx -v
-      - moodle-plugin-ci grunt --max-lint-warnings 0
+  # - name: Grunt
+  #   depends_on: Initialize moodle-plugin-ci
+  #   image: *moodle_image
+  #   commands:
+  #     - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+  #     - export PATH="/root/.nvm/versions/node/v20.12.0/bin:$PATH"
+  #     - /root/.nvm/versions/node/v20.12.0/bin/npx -v
+  #     - npx -v
+  #     - moodle-plugin-ci grunt --max-lint-warnings 0
 
   - name: PHPUnit tests
     depends_on: Initialize moodle-plugin-ci
@@ -103,14 +106,14 @@ steps:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
       - moodle-plugin-ci phpunit --fail-on-warning
 
-  - name: Behat features
-    depends_on: Initialize moodle-plugin-ci
-    image: *moodle_image
-    commands:
-      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-      - moodle-plugin-ci behat --profile chrome
-    environment:
-      - MOODLE_START_BEHAT_SERVERS=NO
+  # - name: Behat features
+  #   depends_on: Initialize moodle-plugin-ci
+  #   image: *moodle_image
+  #   commands:
+  #     - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+  #     - moodle-plugin-ci behat --profile chrome
+  #   environment:
+  #     - MOODLE_START_BEHAT_SERVERS=NO
 
 services:
   postgres:
