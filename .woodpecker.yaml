@@ -17,6 +17,7 @@ steps:
       - curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
       - . $NVM_DIR/nvm.sh
       - nvm install 20.12.0
+      - npm i npx
       # Install composer.
       - curl -sS https://getcomposer.org/installer | php
       - mv composer.phar /usr/local/bin/composer
@@ -91,7 +92,6 @@ steps:
     image: *moodle_image
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-      - npm i npx
       - moodle-plugin-ci grunt --max-lint-warnings 0
 
   - name: PHPUnit tests
@@ -107,6 +107,8 @@ steps:
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
       - moodle-plugin-ci behat --profile chrome
+    environment:
+      - MOODLE_START_BEHAT_SERVERS=NO
 
 services:
   postgres:
