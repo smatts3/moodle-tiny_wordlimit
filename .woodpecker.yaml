@@ -91,7 +91,7 @@ steps:
     image: *moodle_image
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-      - export PATH="$(cd /root/.nvm/versions/node/v20.12.0/bin; pwd):$PATH"
+      - export PATH="/root/.nvm/versions/node/v20.12.0/bin:$PATH"
       - /root/.nvm/versions/node/v20.12.0/bin/npx -v
       - npx -v
       - moodle-plugin-ci grunt --max-lint-warnings 0
