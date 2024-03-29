@@ -29,9 +29,9 @@ steps:
       - moodle-plugin-ci install --plugin $CI_WORKSPACE --db-type=pgsql --db-host=postgres
       - moodle-plugin-ci grunt --max-lint-warnings 0
       - moodle-plugin-ci behat --profile chrome
-
     environment:
       - NVM_DIR=/root/.nvm
+      - MOODLE_START_BEHAT_SERVERS=NO
 
   - name: PHP Lint
     depends_on: Initialize moodle-plugin-ci
