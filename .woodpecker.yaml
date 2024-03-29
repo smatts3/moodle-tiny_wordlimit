@@ -17,8 +17,6 @@ steps:
       - curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
       - . $NVM_DIR/nvm.sh
       - nvm install 20.12.0
-      - npm i npx
-      - which npx
       # Install composer.
       - curl -sS https://getcomposer.org/installer | php
       - mv composer.phar /usr/local/bin/composer
@@ -93,8 +91,14 @@ steps:
     image: *moodle_image
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-      - export PATH="/root/.nvm/versions/node/v20.12.0/bin/npx:$PATH"
+        # Install nvm and NodeJS.
+      - curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+      - . $NVM_DIR/nvm.sh
+      - nvm install 20.12.0
+      - npm i -g npx
       - moodle-plugin-ci grunt --max-lint-warnings 0
+    environment:
+      - NVM_DIR=/root/.nvm
 
   - name: PHPUnit tests
     depends_on: Initialize moodle-plugin-ci
