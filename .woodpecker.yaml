@@ -1,0 +1,115 @@
+variables:
+  - &moodle_image 'moodlehq/moodle-php-apache:8.2'
+  - &database_image 'postgres:16-alpine'
+
+matrix:
+  MOODLE_BRANCH:
+    - MOODLE_402_STABLE
+    - MOODLE_403_STABLE
+
+steps:
+  - name: Initialize moodle-plugin-ci
+    image: *moodle_image
+    commands:
+      # Update packages and install postgres-client.
+      - apt update && apt install -y postgresql-client postgresql-client-common
+      # Install nvm and NodeJS.
+      - curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+      - . $NVM_DIR/nvm.sh
+      - nvm install 20.12.0
+      # Install composer.
+      - curl -sS https://getcomposer.org/installer | php
+      - mv composer.phar /usr/local/bin/composer
+      # Install Moodle CI plugin.
+      - cd $CI_WORKSPACE/.. && rm -rf ci
+      - composer create-project -n --no-dev --prefer-dist moodlehq/moodle-plugin-ci ci ^4
+      - export PATH="$(cd ci/bin; pwd):$(cd ci/vendor/bin; pwd):$PATH"
+      - chmod u+x ci/bin/moodle-plugin-ci
+      # Initialize moodle-plugin-ci
+      - moodle-plugin-ci install --plugin $CI_WORKSPACE --db-type=pgsql --db-host=postgres
+    environment:
+      - NVM_DIR=/root/.nvm
+
+  - name: PHP Lint
+    group: test
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci phplint
+
+  - name: PHP Copy/Paste Detector
+    group: test
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci phpcpd
+
+  - name: PHP Mess Detector
+    group: test
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci phpmd
+
+  - name: Moodle Code Checker
+    group: test
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci codechecker --max-warnings 0
+
+  - name: Moodle PHPDoc Checker
+    group: test
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci phpdoc --max-warnings 0
+
+  - name: Validating
+    group: test
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci validate
+
+  - name: Check upgrade savepoints
+    group: test
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci savepoints
+
+  - name: Mustache Lint
+    group: test
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci mustache
+
+  - name: Grunt
+    group: test
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci grunt --max-lint-warnings 0
+
+  - name: PHPUnit tests
+    group: test
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci phpunit --fail-on-warning
+
+  - name: Behat features
+    group: test
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci behat --profile chrome --suite mehelid
+
+services:
+  postgres:
+    image: *database_image
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_HOST_AUTH_METHOD=trust

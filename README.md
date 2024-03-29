@@ -2,4 +2,4 @@ This plugin extends the new TinyMCE editor introduced in Moodle 4.1 by adding wo
 
 Currently the plugin checks for maximum word limits in:
 - Online submissions in assignments
-- Essay questions ins within a quiz
+- Essay questions within a quiz
