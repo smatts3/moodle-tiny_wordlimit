@@ -91,14 +91,8 @@ steps:
     image: *moodle_image
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-        # Install nvm and NodeJS.
-      - curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
-      - . $NVM_DIR/nvm.sh
-      - nvm install 20.12.0
-      - npm i -g npx
+      - export PATH="/root/.nvm/versions/node/v20.12.0/bin:$PATH"
       - moodle-plugin-ci grunt --max-lint-warnings 0
-    environment:
-      - NVM_DIR=/root/.nvm
 
   - name: PHPUnit tests
     depends_on: Initialize moodle-plugin-ci
