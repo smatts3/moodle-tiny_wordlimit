@@ -26,6 +26,8 @@ steps:
       - export PATH="$(cd ci/bin; pwd):$(cd ci/vendor/bin; pwd):$PATH"
       - chmod u+x ci/bin/moodle-plugin-ci
       # Initialize moodle-plugin-ci
+      - cat /etc/hosts
+      - echo $CI_SYSTEM_HOST
       - moodle-plugin-ci install --plugin $CI_WORKSPACE --db-type=pgsql --db-host=postgres
       - moodle-plugin-ci grunt --max-lint-warnings 0
       - moodle-plugin-ci behat --profile chrome
