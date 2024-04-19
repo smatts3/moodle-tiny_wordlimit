@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.2] - 2024-04-19
+
+### Added
+
+- Compatibility with Moodle 4.4
+
 ## [1.0.1] - 2023-12-01
 
 ### Added
