@@ -30,4 +30,4 @@ $plugin->requires  = 2022111100;
 $plugin->component = 'tiny_wordlimit';
 $plugin->release   = '1.0.1';
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->supported = [402, 403];
+$plugin->supported = [402, 404];
