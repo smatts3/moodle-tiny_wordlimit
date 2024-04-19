@@ -23,7 +23,7 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-$string['pluginname'] = 'Word limit';
-$string['wordlimit'] = 'Wordlimit';
 $string['helplinktext'] = 'Word Limit';
 $string['moodlewordlimit:desc'] = 'Word limit';
+$string['pluginname'] = 'TinyMCE Word Limit';
+$string['wordlimit'] = 'Wordlimit';
