@@ -29,7 +29,7 @@ steps:
       - curl -sS https://getcomposer.org/installer | php
       # Setup Behat.
       - export IPADDRESS=`grep "$HOSTNAME$" /etc/hosts | awk '{print $1}'`
-      - export MOODLE_BEHAT_WWWROOT="http://$IPADDRESS:8000"
+      - export MOODLE_BEHAT_WWWROOT="http://$IPADDRESS:80"
       - mv composer.phar /usr/local/bin/composer
       # Install Moodle CI plugin.
       - cd $CI_WORKSPACE/.. && rm -rf ci
@@ -42,7 +42,6 @@ steps:
     environment:
       MOODLE_START_BEHAT_SERVERS: NO
       MOODLE_BEHAT_WDHOST: http://selenium:4444/wd/hub
-      MOODLE_BEHAT_WWWROOT: http://127.0.0.1:8000
       NODE_VERSION: "20.18.0"
       NVM_DIR: /root/.nvm
       NVM_VERSION: "v0.40.1"
