@@ -29,19 +29,19 @@ steps:
       NVM_VERSION: "v0.40.1"
     commands:
       - export MOODLE_DIR="$CI_WORKSPACE/../"
-      # Update packages and install postgres-client.
+      # Update packages and install postgres-client
       - apt update && apt install -y postgresql-client postgresql-client-common
-      # Install nvm and NodeJS.
+      # Install nvm and NodeJS
       - curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/$NVM_VERSION/install.sh | bash
       - . $NVM_DIR/nvm.sh
       - nvm install --default --latest-npm lts/iron
-      # Install composer.
+      # Install composer
       - curl -sS https://getcomposer.org/installer | php
       - mv composer.phar /usr/local/bin/composer
       # Prepare Behat
       - export IPADDRESS=`grep "$HOSTNAME$" /etc/hosts | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/ {print $1; exit}'`
       - export MOODLE_BEHAT_WWWROOT="http://$IPADDRESS:8000"
-      # Install Moodle CI plugin.
+      # Install Moodle CI plugin
       - cd $CI_WORKSPACE/.. && rm -rf ci
       - composer create-project -n --no-dev --no-progress --prefer-dist moodlehq/moodle-plugin-ci ci ^4
       - export PATH="$(cd ci/bin; pwd):$(cd ci/vendor/bin; pwd):$PATH"
@@ -104,7 +104,7 @@ steps:
       NVM_VERSION: "v0.40.1"
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-      # Install nvm and NodeJS.
+      # Install nvm and NodeJS
       - curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/$NVM_VERSION/install.sh | bash
       - . $NVM_DIR/nvm.sh
       - nvm install --default --latest-npm lts/iron
@@ -127,8 +127,7 @@ steps:
       # Prepare Behat
       - export IPADDRESS=`grep "$HOSTNAME$" /etc/hosts | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/ {print $1; exit}'`
       - export MOODLE_BEHAT_WWWROOT="http://$IPADDRESS:8000"
-      - php -S $IPADDRESS:8000 -t $MOODLE_DIR > /dev/null 2>&1 &
-      - cd $CI_WORKSPACE/..
-      - ls
+      - php -S $IPADDRESS:8000 -t $CI_WORKSPACE/../moodle > /dev/null 2>&1 &
       - php $CI_WORKSPACE/../moodle/admin/tool/behat/cli/init.php --add-core-features-to-theme --parallel=1 --optimize-runs=@local_ffhs_exam_toolbox
+      # Run behat tests
       - moodle-plugin-ci behat --profile chrome
