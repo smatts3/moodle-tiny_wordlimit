@@ -52,6 +52,7 @@ steps:
       # Initialize moodle-plugin-ci
       - cd $CI_WORKSPACE/
       - moodle-plugin-ci install --moodle=$MOODLE_DIR --db-type=pgsql --db-host=postgres
+      - moodle-plugin-ci install --plugin $CI_WORKSPACE --db-type=pgsql --db-host=postgres
       - cd $MOODLE_DIR
       - composer install
       - php -S $IPADDRESS:8000 -t $MOODLE_DIR > /dev/null 2>&1 &
