@@ -36,7 +36,6 @@ steps:
       - curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/$NVM_VERSION/install.sh | bash
       - . $NVM_DIR/nvm.sh
       - nvm install --default --latest-npm lts/iron
-      - which npm
       # Install composer.
       - curl -sS https://getcomposer.org/installer | php
       - mv composer.phar /usr/local/bin/composer
@@ -121,12 +120,11 @@ steps:
     image: *moodle_image
     environment:
       MOODLE_BEHAT_WDHOST: http://selenium:4444/wd/hub
-      MOODLE_DIR: "/var/www/html/moodle"
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
       # Setup Behat.
       - export IPADDRESS=`grep "$HOSTNAME$" /etc/hosts | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/ {print $1; exit}'`
       - export MOODLE_BEHAT_WWWROOT="http://$IPADDRESS:8000"
       - php -S $IPADDRESS:8000 -t $MOODLE_DIR > /dev/null 2>&1 &
-      - php $MOODLE_DIR/admin/tool/behat/cli/init.php --add-core-features-to-theme --parallel=1 --optimize-runs=@local_ffhs_exam_toolbox
+      - php $CI_WORKSPACE/../admin/tool/behat/cli/init.php --add-core-features-to-theme --parallel=1 --optimize-runs=@local_ffhs_exam_toolbox
       - moodle-plugin-ci behat --profile chrome
