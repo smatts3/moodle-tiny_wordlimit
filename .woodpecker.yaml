@@ -57,6 +57,67 @@ steps:
       - php -S $IPADDRESS:8000 -t $MOODLE_DIR > /dev/null 2>&1 &
       - php admin/tool/behat/cli/init.php --add-core-features-to-theme --parallel=1 --optimize-runs=@local_ffhs_exam_toolbox
 
+
+  - name: PHP Lint
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci phplint
+
+  - name: PHP Copy/Paste Detector
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci phpcpd
+
+  - name: PHP Mess Detector
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci phpmd
+
+  - name: Moodle Code Checker
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci codechecker --max-warnings 0
+
+  - name: Moodle PHPDoc Checker
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci phpdoc --max-warnings 0
+
+  - name: Validating
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci validate
+
+  - name: Check upgrade savepoints
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci savepoints
+
+  - name: Mustache Lint
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci mustache
+
+  - name: Grunt
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci grunt --max-lint-warnings 0
+
+  - name: PHPUnit tests
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - moodle-plugin-ci phpunit --fail-on-warning
+
   - name: Behat features
     image: *moodle_image
     environment:
@@ -66,5 +127,10 @@ steps:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
       - export IPADDRESS=`grep "$HOSTNAME$" /etc/hosts | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/ {print $1; exit}'`
       - export MOODLE_BEHAT_WWWROOT="http://$IPADDRESS:8000"
+      - cd $CI_WORKSPACE/
+      - moodle-plugin-ci install --moodle=$MOODLE_DIR --db-type=pgsql --db-host=postgres
+      - cd $MOODLE_DIR
+      - composer install
       - php -S $IPADDRESS:8000 -t $MOODLE_DIR > /dev/null 2>&1 &
+      - php admin/tool/behat/cli/init.php --add-core-features-to-theme --parallel=1 --optimize-runs=@local_ffhs_exam_toolbox
       - moodle-plugin-ci behat --profile chrome
