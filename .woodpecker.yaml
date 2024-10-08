@@ -27,21 +27,31 @@ steps:
       - nvm install $NODE_VERSION
       # Install composer.
       - curl -sS https://getcomposer.org/installer | php
+      - mv composer.phar /usr/local/bin/composer
       # Setup Behat.
       - export IPADDRESS=`grep "$HOSTNAME$" /etc/hosts | awk '{print $1}'`
-      - export MOODLE_BEHAT_WWWROOT="http://$IPADDRESS:80"
-      - mv composer.phar /usr/local/bin/composer
+      - export MOODLE_BEHAT_WWWROOT="http://$IPADDRESS:8000"
       # Install Moodle CI plugin.
       - cd $CI_WORKSPACE/.. && rm -rf ci
       - composer create-project -n --no-dev --prefer-dist moodlehq/moodle-plugin-ci ci ^4
       - export PATH="$(cd ci/bin; pwd):$(cd ci/vendor/bin; pwd):$PATH"
       - chmod u+x ci/bin/moodle-plugin-ci
+      - chmod u+x ci/bin/*
+      - umask u+x
       # Initialize moodle-plugin-ci
-      - moodle-plugin-ci install --plugin $CI_WORKSPACE --db-type=pgsql --db-host=postgres
+      - cd $CI_WORKSPACE/
+      - moodle-plugin-ci install --moodle=$MOODLE_DIR --db-type=pgsql --db-host=postgres
+      - cd $MOODLE_DIR
+      - composer install
       - moodle-plugin-ci behat --profile chrome
+      - php -S $IPADDRESS:8000 -t $MOODLE_DIR > /dev/null 2>&1 &
+      - php admin/tool/behat/cli/init.php --add-core-features-to-theme --parallel=1 --optimize-runs=@local_ffhs_exam_toolbox
+      - moodle-plugin-ci behat --profile chrome
+
     environment:
-      MOODLE_START_BEHAT_SERVERS: NO
       MOODLE_BEHAT_WDHOST: http://selenium:4444/wd/hub
+      MOODLE_DIR: "/var/www/html/moodle"
+      MOODLE_START_BEHAT_SERVERS: NO
       NODE_VERSION: "20.18.0"
       NVM_DIR: /root/.nvm
       NVM_VERSION: "v0.40.1"
