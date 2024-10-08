@@ -34,6 +34,7 @@ steps:
       - mv composer.phar /usr/local/bin/composer
       # Setup Behat.
       - export IPADDRESS=`grep "$HOSTNAME$" /etc/hosts | awk '{print $1}'`
+      - echo $IPADDRESS
       - export MOODLE_BEHAT_WWWROOT="http://$IPADDRESS:8000"
       # Install Moodle CI plugin.
       - cd $CI_WORKSPACE/.. && rm -rf ci
