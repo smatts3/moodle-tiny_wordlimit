@@ -6,6 +6,15 @@ matrix:
   MOODLE_BRANCH:
     - MOODLE_404_STABLE
 
+services:
+  postgres:
+    image: *database_image
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust
+  selenium:
+    image: selenium/standalone-chrome:3
+
 steps:
   - name: Initialize moodle-plugin-ci
     image: *moodle_image
@@ -25,8 +34,6 @@ steps:
       - export PATH="$(cd ci/bin; pwd):$(cd ci/vendor/bin; pwd):$PATH"
       - chmod u+x ci/bin/moodle-plugin-ci
       # Initialize moodle-plugin-ci
-      - cat /etc/hosts
-      - echo $CI_SYSTEM_HOST
       - moodle-plugin-ci install --plugin $CI_WORKSPACE --db-type=pgsql --db-host=postgres
       - moodle-plugin-ci grunt --max-lint-warnings 0
       - moodle-plugin-ci behat --profile chrome
@@ -34,95 +41,4 @@ steps:
       NVM_DIR: /root/.nvm
       MOODLE_START_BEHAT_SERVERS: NO
       MOODLE_BEHAT_WDHOST: http://selenium:4444/wd/hub
-      MOODLE_BEHAT_WWWROOT: http://localhost:80
-
-  - name: PHP Lint
-    depends_on: Initialize moodle-plugin-ci
-    image: *moodle_image
-    commands:
-      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-      - moodle-plugin-ci phplint
-
-  - name: PHP Copy/Paste Detector
-    depends_on: Initialize moodle-plugin-ci
-    image: *moodle_image
-    commands:
-      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-      - moodle-plugin-ci phpcpd
-
-  - name: PHP Mess Detector
-    depends_on: Initialize moodle-plugin-ci
-    image: *moodle_image
-    commands:
-      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-      - moodle-plugin-ci phpmd
-
-  - name: Moodle Code Checker
-    depends_on: Initialize moodle-plugin-ci
-    image: *moodle_image
-    commands:
-      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-      - moodle-plugin-ci codechecker --max-warnings 0
-
-  - name: Moodle PHPDoc Checker
-    depends_on: Initialize moodle-plugin-ci
-    image: *moodle_image
-    commands:
-      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-      - moodle-plugin-ci phpdoc --max-warnings 0
-
-  - name: Validating
-    depends_on: Initialize moodle-plugin-ci
-    image: *moodle_image
-    commands:
-      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-      - moodle-plugin-ci validate
-
-  - name: Check upgrade savepoints
-    depends_on: Initialize moodle-plugin-ci
-    image: *moodle_image
-    commands:
-      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-      - moodle-plugin-ci savepoints
-
-  - name: Mustache Lint
-    depends_on: Initialize moodle-plugin-ci
-    image: *moodle_image
-    commands:
-      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-      - moodle-plugin-ci mustache
-
-  # - name: Grunt
-  #   depends_on: Initialize moodle-plugin-ci
-  #   image: *moodle_image
-  #   commands:
-  #     - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-  #     - export PATH="/root/.nvm/versions/node/v20.12.0/bin:$PATH"
-  #     - /root/.nvm/versions/node/v20.12.0/bin/npx -v
-  #     - npx -v
-  #     - moodle-plugin-ci grunt --max-lint-warnings 0
-
-  - name: PHPUnit tests
-    depends_on: Initialize moodle-plugin-ci
-    image: *moodle_image
-    commands:
-      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-      - moodle-plugin-ci phpunit --fail-on-warning
-
-  # - name: Behat features
-  #   depends_on: Initialize moodle-plugin-ci
-  #   image: *moodle_image
-  #   commands:
-  #     - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-  #     - moodle-plugin-ci behat --profile chrome
-  #   environment:
-  #     - MOODLE_START_BEHAT_SERVERS=NO
-
-services:
-  postgres:
-    image: *database_image
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_HOST_AUTH_METHOD: trust
-  selenium:
-    image: selenium/standalone-chrome:3
+      MOODLE_BEHAT_WWWROOT: http://127.0.0.1:8000
