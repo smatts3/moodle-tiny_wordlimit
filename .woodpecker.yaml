@@ -52,7 +52,6 @@ steps:
       # Initialize moodle-plugin-ci
       - cd $MOODLE_DIR
       - moodle-plugin-ci install --plugin $CI_WORKSPACE --db-type=pgsql --db-host=postgres
-      - composer install
       - php -S $IPADDRESS:8000 -t $MOODLE_DIR > /dev/null 2>&1 &
       - php admin/tool/behat/cli/init.php --add-core-features-to-theme --parallel=1 --optimize-runs=@local_ffhs_exam_toolbox
 
