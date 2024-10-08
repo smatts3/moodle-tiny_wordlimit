@@ -47,7 +47,6 @@ steps:
       - moodle-plugin-ci install --moodle=$MOODLE_DIR --db-type=pgsql --db-host=postgres
       - cd $MOODLE_DIR
       - composer install
-      - moodle-plugin-ci behat --profile chrome
       - php -S $IPADDRESS:8000 -t $MOODLE_DIR > /dev/null 2>&1 &
       - php admin/tool/behat/cli/init.php --add-core-features-to-theme --parallel=1 --optimize-runs=@local_ffhs_exam_toolbox
       - moodle-plugin-ci behat --profile chrome
