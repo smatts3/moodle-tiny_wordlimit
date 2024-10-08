@@ -36,7 +36,6 @@ steps:
       - curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/$NVM_VERSION/install.sh | bash
       - . $NVM_DIR/nvm.sh
       - nvm install --default --latest-npm lts/iron
-      - npm install npx
       # Install composer.
       - curl -sS https://getcomposer.org/installer | php
       - mv composer.phar /usr/local/bin/composer
@@ -47,6 +46,7 @@ steps:
       - chmod u+x ci/bin/moodle-plugin-ci
       # Initialize moodle-plugin-ci
       - moodle-plugin-ci install --plugin $CI_WORKSPACE --db-type=pgsql --db-host=postgres
+      - npm install npx
 
   - name: PHP Lint
     image: *moodle_image
@@ -100,7 +100,6 @@ steps:
     image: *moodle_image
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-      - npm i npx
       - moodle-plugin-ci grunt --max-lint-warnings 0
 
   - name: PHPUnit tests
