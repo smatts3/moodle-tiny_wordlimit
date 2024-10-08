@@ -1,6 +1,7 @@
 when:
-  - branch: woodpecker
+  - branch: main
     event: push
+  - event: pull_request
 
 variables:
   - &moodle_image 'moodlehq/moodle-php-apache:8.3'
@@ -9,6 +10,7 @@ variables:
 matrix:
   MOODLE_BRANCH:
     - MOODLE_404_STABLE
+    - MOODLE_405_STABLE
 
 services:
   postgres:
@@ -36,6 +38,9 @@ steps:
       # Install composer.
       - curl -sS https://getcomposer.org/installer | php
       - mv composer.phar /usr/local/bin/composer
+      # Prepare Behat
+      - export IPADDRESS=`grep "$HOSTNAME$" /etc/hosts | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/ {print $1; exit}'`
+      - export MOODLE_BEHAT_WWWROOT="http://$IPADDRESS:8000"
       # Install Moodle CI plugin.
       - cd $CI_WORKSPACE/.. && rm -rf ci
       - composer create-project -n --no-dev --no-progress --prefer-dist moodlehq/moodle-plugin-ci ci ^4
@@ -119,7 +124,7 @@ steps:
       MOODLE_START_BEHAT_SERVERS: NO
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
-      # Setup Behat.
+      # Prepare Behat
       - export IPADDRESS=`grep "$HOSTNAME$" /etc/hosts | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/ {print $1; exit}'`
       - export MOODLE_BEHAT_WWWROOT="http://$IPADDRESS:8000"
       - php -S $IPADDRESS:8000 -t $MOODLE_DIR > /dev/null 2>&1 &
