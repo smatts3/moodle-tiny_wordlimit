@@ -23,9 +23,6 @@ steps:
   - name: Initialize moodle-plugin-ci
     image: *moodle_image
     environment:
-      MOODLE_BEHAT_WDHOST: http://selenium:4444/wd/hub
-      MOODLE_START_BEHAT_SERVERS: NO
-      NODE_VERSION: "20.18.0"
       NVM_DIR: /root/.nvm
       NVM_VERSION: "v0.40.1"
     commands:
@@ -98,7 +95,6 @@ steps:
   - name: Grunt
     image: *moodle_image
     environment:
-      NODE_VERSION: "20.18.0"
       NVM_DIR: /root/.nvm
       NVM_VERSION: "v0.40.1"
     commands:
@@ -120,6 +116,7 @@ steps:
     image: *moodle_image
     environment:
       MOODLE_BEHAT_WDHOST: http://selenium:4444/wd/hub
+      MOODLE_START_BEHAT_SERVERS: NO
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
       # Setup Behat.
