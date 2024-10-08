@@ -99,6 +99,7 @@ steps:
     image: *moodle_image
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - npm i npx
       - moodle-plugin-ci grunt --max-lint-warnings 0
 
   - name: PHPUnit tests
