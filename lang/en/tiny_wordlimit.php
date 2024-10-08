@@ -24,6 +24,3 @@
  */
 
 $string['pluginname'] = 'Word limit';
-$string['wordlimit'] = 'Wordlimit';
-$string['helplinktext'] = 'Word Limit';
-$string['moodlewordlimit:desc'] = 'Word limit';

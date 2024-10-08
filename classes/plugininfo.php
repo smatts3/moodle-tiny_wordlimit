@@ -41,7 +41,7 @@ class plugininfo extends plugin implements plugin_with_configuration {
      * @return bool
      */
     public static function is_enabled(
-        context $context = null,
+        ?context $context,
         array $options = [],
         array $fpoptions = [],
         ?editor $editor = null
