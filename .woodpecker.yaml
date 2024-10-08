@@ -35,26 +35,17 @@ steps:
       # Install nvm and NodeJS.
       - curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/$NVM_VERSION/install.sh | bash
       - . $NVM_DIR/nvm.sh
-      - nvm install $NODE_VERSION
+      - nvm install --default --latest-npm lts/iron
       # Install composer.
       - curl -sS https://getcomposer.org/installer | php
       - mv composer.phar /usr/local/bin/composer
-      # Setup Behat.
-      - export IPADDRESS=`grep "$HOSTNAME$" /etc/hosts | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/ {print $1; exit}'`
-      - export MOODLE_BEHAT_WWWROOT="http://$IPADDRESS:8000"
       # Install Moodle CI plugin.
       - cd $CI_WORKSPACE/.. && rm -rf ci
       - composer create-project -n --no-dev --prefer-dist moodlehq/moodle-plugin-ci ci ^4
       - export PATH="$(cd ci/bin; pwd):$(cd ci/vendor/bin; pwd):$PATH"
       - chmod u+x ci/bin/moodle-plugin-ci
-      - chmod u+x ci/bin/*
-      - umask u+x
       # Initialize moodle-plugin-ci
-      - cd $MOODLE_DIR
       - moodle-plugin-ci install --plugin $CI_WORKSPACE --db-type=pgsql --db-host=postgres
-      - php -S $IPADDRESS:8000 -t $MOODLE_DIR > /dev/null 2>&1 &
-      - php admin/tool/behat/cli/init.php --add-core-features-to-theme --parallel=1 --optimize-runs=@local_ffhs_exam_toolbox
-
 
   - name: PHP Lint
     image: *moodle_image
@@ -123,12 +114,9 @@ steps:
       MOODLE_DIR: "/var/www/html/moodle"
     commands:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      # Setup Behat.
       - export IPADDRESS=`grep "$HOSTNAME$" /etc/hosts | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/ {print $1; exit}'`
       - export MOODLE_BEHAT_WWWROOT="http://$IPADDRESS:8000"
-      - cd $CI_WORKSPACE/
-      - moodle-plugin-ci install --moodle=$MOODLE_DIR --db-type=pgsql --db-host=postgres
-      - cd $MOODLE_DIR
-      - composer install
       - php -S $IPADDRESS:8000 -t $MOODLE_DIR > /dev/null 2>&1 &
       - php admin/tool/behat/cli/init.php --add-core-features-to-theme --parallel=1 --optimize-runs=@local_ffhs_exam_toolbox
       - moodle-plugin-ci behat --profile chrome
