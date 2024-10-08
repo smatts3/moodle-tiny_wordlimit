@@ -49,7 +49,6 @@ steps:
       - composer install
       - php -S $IPADDRESS:8000 -t $MOODLE_DIR > /dev/null 2>&1 &
       - php admin/tool/behat/cli/init.php --add-core-features-to-theme --parallel=1 --optimize-runs=@local_ffhs_exam_toolbox
-      - moodle-plugin-ci behat --profile chrome
 
     environment:
       MOODLE_BEHAT_WDHOST: http://selenium:4444/wd/hub
@@ -58,3 +57,13 @@ steps:
       NODE_VERSION: "20.18.0"
       NVM_DIR: /root/.nvm
       NVM_VERSION: "v0.40.1"
+
+  - name: Behat features
+    image: *moodle_image
+    commands:
+      - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
+      - export IPADDRESS=`grep "$HOSTNAME$" /etc/hosts | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/ {print $1; exit}'`
+      - export MOODLE_BEHAT_WWWROOT="http://$IPADDRESS:8000"
+      - moodle-plugin-ci behat --profile chrome
+    environment:
+      MOODLE_BEHAT_WDHOST: http://selenium:4444/wd/hub
