@@ -127,7 +127,8 @@ steps:
       # Prepare Behat
       - export IPADDRESS=`grep "$HOSTNAME$" /etc/hosts | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/ {print $1; exit}'`
       - export MOODLE_BEHAT_WWWROOT="http://$IPADDRESS:8000"
-      - php -S $IPADDRESS:8000 -t $CI_WORKSPACE/../moodle > /dev/null 2>&1 &
-      - php $CI_WORKSPACE/../moodle/admin/tool/behat/cli/init.php --add-core-features-to-theme --parallel=1 --optimize-runs=@local_ffhs_exam_toolbox
+      - export MOODLE_DIR="$CI_WORKSPACE/../moodle"
+      - php -S $IPADDRESS:8000 -t $MOODLE_DIR
+      - php $MOODLE_DIR/admin/tool/behat/cli/init.php --add-core-features-to-theme --parallel=1 --optimize-runs=@local_ffhs_exam_toolbox
       # Run behat tests
       - moodle-plugin-ci behat --profile chrome
