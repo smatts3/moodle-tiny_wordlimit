@@ -41,7 +41,7 @@ steps:
       - mv composer.phar /usr/local/bin/composer
       # Install Moodle CI plugin.
       - cd $CI_WORKSPACE/.. && rm -rf ci
-      - composer create-project -n --no-dev --no-progres --prefer-dist moodlehq/moodle-plugin-ci ci ^4
+      - composer create-project -n --no-dev --no-progress --prefer-dist moodlehq/moodle-plugin-ci ci ^4
       - export PATH="$(cd ci/bin; pwd):$(cd ci/vendor/bin; pwd):$PATH"
       - chmod u+x ci/bin/moodle-plugin-ci
       # Initialize moodle-plugin-ci
