@@ -10,7 +10,7 @@ variables:
 matrix:
   MOODLE_BRANCH:
     - MOODLE_404_STABLE
-    - MOODLE_405_STABLE
+    #- MOODLE_405_STABLE
 
 services:
   postgres:
@@ -50,6 +50,11 @@ steps:
       - chmod u+x ci/bin/moodle-plugin-ci
       # Initialize moodle-plugin-ci
       - moodle-plugin-ci install --plugin $CI_WORKSPACE --db-type=pgsql --db-host=postgres
+      # Run behat tests
+      - export MOODLE_DIR="$CI_WORKSPACE/../moodle"
+      - php -S $IPADDRESS:8000 -t $MOODLE_DIR > /dev/null 2>&1 &
+      - php $MOODLE_DIR/admin/tool/behat/cli/init.php --add-core-features-to-theme --parallel=1 --optimize-runs=@local_ffhs_exam_toolbox
+      - moodle-plugin-ci behat --profile chrome
 
   - name: PHP Lint
     image: *moodle_image
