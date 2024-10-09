@@ -42,7 +42,7 @@ steps:
       - mv composer.phar /usr/local/bin/composer
       # Prepare Behat
       - export IPADDRESS=`grep "$HOSTNAME$" /etc/hosts | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/ {print $1; exit}'`
-      - export MOODLE_BEHAT_WWWROOT="http://$IPADDRESS:8000"
+      - export MOODLE_BEHAT_WWWROOT="http://0.0.0.0:8000"
       # Install Moodle CI plugin
       - cd $CI_WORKSPACE/.. && rm -rf ci
       - composer create-project -n --no-dev --no-progress --prefer-dist moodlehq/moodle-plugin-ci ci ^4
@@ -131,7 +131,7 @@ steps:
       - export PATH="$(cd $CI_WORKSPACE/../ci/bin; pwd):$(cd $CI_WORKSPACE/../ci/vendor/bin; pwd):$PATH"
       # Prepare Behat
       - export IPADDRESS=`grep "$HOSTNAME$" /etc/hosts | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/ {print $1; exit}'`
-      - export MOODLE_BEHAT_WWWROOT="http://$IPADDRESS:8000"
+      - export MOODLE_BEHAT_WWWROOT="http://0.0.0.0:8000"
       - export MOODLE_DIR="$CI_WORKSPACE/../moodle"
       - php -S $IPADDRESS:8000 -t $MOODLE_DIR > /dev/null 2>&1 &
       - php $MOODLE_DIR/admin/tool/behat/cli/init.php --add-core-features-to-theme --parallel=1 --optimize-runs=@local_ffhs_exam_toolbox
