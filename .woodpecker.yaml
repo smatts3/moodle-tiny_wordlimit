@@ -25,6 +25,8 @@ steps:
   - name: Initialize moodle-plugin-ci
     image: *moodle_image
     environment:
+      MOODLE_BEHAT_WDHOST: http://selenium:4444/wd/hub
+      MOODLE_START_BEHAT_SERVERS: NO
       NVM_DIR: /root/.nvm
       NVM_VERSION: "v0.40.1"
     commands:
