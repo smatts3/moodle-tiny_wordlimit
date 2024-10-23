@@ -46,6 +46,8 @@ class plugininfo extends plugin implements plugin_with_configuration {
         array $fpoptions = [],
         ?editor $editor = null
     ): bool {
+        // Hack for making neither PHP Code Checker nor PHP Mess Detector not complain.
+        unset($context, $options, $fpoptions, $editor);
         // Disabled if:
         // - Not logged in or guest.
         return isloggedin();
@@ -66,6 +68,9 @@ class plugininfo extends plugin implements plugin_with_configuration {
         array $fpoptions,
         ?editor $editor = null
     ): array {
+        // Hack for making neither PHP Code Checker nor PHP Mess Detector not complain.
+        unset($options, $fpoptions);
+
         $configuration = [];
 
         if ($editor) {
