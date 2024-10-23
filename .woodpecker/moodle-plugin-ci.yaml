@@ -9,7 +9,6 @@ variables:
 
 matrix:
   MOODLE_BRANCH:
-    - MOODLE_404_STABLE
     - MOODLE_405_STABLE
 
 services:
