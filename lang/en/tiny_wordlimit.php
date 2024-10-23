@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Strings for TinyMCE worlimit plugin.
+ * Strings for TinyMCE wordlimit plugin.
  *
  * @package   tiny_wordlimit
  * @copyright 2022 University of Graz
@@ -23,7 +23,4 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-$string['helplinktext'] = 'Word Limit';
-$string['moodlewordlimit:desc'] = 'Word limit';
 $string['pluginname'] = 'TinyMCE Word Limit';
-$string['wordlimit'] = 'Wordlimit';
