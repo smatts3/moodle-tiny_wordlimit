@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * TinyMCE worlimit plugin.
+ * TinyMCE wordlimit plugin.
  *
  * @package   tiny_wordlimit
  * @copyright 2023 University of Graz
@@ -25,9 +25,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2024102300;
+$plugin->version   = 2025031900;
 $plugin->requires  = 2022111100;
 $plugin->component = 'tiny_wordlimit';
-$plugin->release   = '1.0.3';
+$plugin->release   = '1.1.0';
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->supported = [402, 405];
+$plugin->supported = [401, 405];
