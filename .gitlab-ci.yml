@@ -56,7 +56,7 @@ moodle_plugin_ci:
     - cd $CI_PROJECT_DIR
     - moodle-plugin-ci install --moodle=$MOODLE_DIR --db-type=pgsql --db-host=postgres # -vvv
     - cd $MOODLE_DIR
-    - echo "$CFG->behat_increasetimeout = 2;" >> config.php
+    - echo '$CFG->behat_increasetimeout = 2;' >> config.php
     - composer install
     - php -S $IPADDRESS:8000 -t $MOODLE_DIR > /dev/null 2>&1 &
     - php admin/tool/behat/cli/init.php --add-core-features-to-theme --parallel=1 --optimize-runs=@local_ffhs_exam_toolbox
