@@ -12,10 +12,12 @@ moodle_plugin_ci:
     MOODLE_DIR: "/var/www/html/moodle"
     MOODLE_BEHAT_WDHOST: "http://selenium-standalone-chrome:4444/wd/hub"
     MOODLE_START_BEHAT_SERVERS: "NO"
-    NODE_VERSION: "v20.16.0"
+    NODE_VERSION: "v22.14.0"
     COMPOSER_CACHE_DIR: "$CI_PROJECT_DIR/.composer/cache"
     MOODLE_REPO: "https://gitlab-ci-token:${GROUP_READ_ONLY_TOKEN}@gitlab.uni-graz.at/715-scrum1/grp_moodle/moodle.git"
     NVM_VERSION: "v0.40.1"
+    MOODLE_PHP_IMAGE: "moodlehq/moodle-php-apache:8.1"
+    POSTGRES_IMAGE: "postgres:14-alpine"
   cache:
     paths:
       - .composer/cache
@@ -80,5 +82,3 @@ moodle_plugin_ci:
   parallel:
     matrix:
       - MOODLE_BRANCH: [MOODLE_401_STABLE, MOODLE_403_STABLE, MOODLE_404_STABLE, MOODLE_405_STABLE]
-        MOODLE_PHP_IMAGE: ["moodlehq/moodle-php-apache:8.1"]
-        POSTGRES_IMAGE: ["postgres:14-alpine"]
