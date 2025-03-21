@@ -77,9 +77,8 @@ moodle_plugin_ci:
       - $CI_PROJECT_DIR/moodledata/behat_dump/*
     expire_in: 1 week
 
-  moodle_plugin_ci:
-    parallel:
-      matrix:
-        - MOODLE_BRANCH: [MOODLE_401_STABLE, MOODLE_403_STABLE, MOODLE_404_STABLE, MOODLE_405_STABLE]
-          MOODLE_PHP_IMAGE: ["moodlehq/moodle-php-apache:8.1"]
-          POSTGRES_IMAGE: ["postgres:14-alpine"]
+  parallel:
+    matrix:
+      - MOODLE_BRANCH: [MOODLE_401_STABLE, MOODLE_403_STABLE, MOODLE_404_STABLE, MOODLE_405_STABLE]
+        MOODLE_PHP_IMAGE: ["moodlehq/moodle-php-apache:8.1"]
+        POSTGRES_IMAGE: ["postgres:14-alpine"]
