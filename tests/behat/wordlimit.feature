@@ -115,6 +115,7 @@ Feature: TinyMCE wordlimit indicator in the statusbar
       | heading   | firstslot | shuffle |
       | Section 1 | 1         | 0       |
       | Section 2 | 3         | 0       |
+    And I disable "autosave" "tiny" plugin
     When I am on the "Quiz 1" "mod_quiz > Edit" page logged in as "teacher1"
     And I click on "Edit question essay1" "link"
     And I click on "Preview" "link"
