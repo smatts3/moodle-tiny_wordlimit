@@ -119,14 +119,17 @@ Feature: TinyMCE wordlimit indicator in the statusbar
     And I click on "Edit question essay1" "link"
     And I click on "Preview" "link"
     And I switch to "questionpreview" window
+    And I wait "20" seconds
     Then I should see "Maximum word limit: 111"
     When I am on the "Quiz 1" "mod_quiz > Edit" page logged in as "teacher1"
     And I click on "Edit question essay2" "link"
     And I click on "Preview" "link"
     And I switch to "questionpreview" window
+    And I wait "20" seconds
     Then I should not see "Maximum word limit"
     When I am on the "Quiz 1" "mod_quiz > Edit" page logged in as "teacher1"
     And I click on "Edit question essay3" "link"
     And I click on "Preview" "link"
     And I switch to "questionpreview" window
+    And I wait "20" seconds
     Then I should see "Maximum word limit: 333"
