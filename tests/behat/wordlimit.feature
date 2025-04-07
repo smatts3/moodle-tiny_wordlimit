@@ -52,7 +52,7 @@ Feature: TinyMCE wordlimit indicator in the statusbar
     Then I should see "Maximum word limit: 21" in the ".tox-statusbar" "css_element"
     Given I set the field "Online text" to multiline:
     """
-    <p>With this sentance the wordlimit of 21 is almost reached and I should see a visual indicator.</p>
+    <p>With this sentence the wordlimit of 21 is almost reached and I should see a visual indicator.</p>
     """
     Then I should see "Maximum word limit: 21" in the ".tox-statusbar" "css_element"
 
