@@ -93,7 +93,6 @@ Feature: TinyMCE wordlimit indicator in the statusbar
     And I wait until the page is ready
     Then I should see "Maximum word limit: 666"
 
-
   @javascript
   Scenario: Don't display maximum wordlimit in essay question preview when wordlimit tiny plugin is not enabled
     Given the following "question categories" exist:
