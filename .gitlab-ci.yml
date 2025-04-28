@@ -41,14 +41,6 @@ moodle_plugin_ci:
     - chmod u+x ci/bin/moodle-plugin-ci
     - chmod u+x ci/bin/*
     - umask u+x
-    # Add AMC SSH Key
-    - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'
-    - eval $(ssh-agent -s)
-    - echo -n "$AMC_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
-    - mkdir -p ~/.ssh
-    - chmod 700 ~/.ssh
-    # This should be replaced with a proper known_hosts (see https://docs.gitlab.com/ee/ci/ssh_keys/)
-    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" >> ~/.ssh/config
     # Install Moodle (omit the --moodle argument if not needed)
     - cd $CI_PROJECT_DIR
     - moodle-plugin-ci install --moodle=$MOODLE_DIR --db-type=pgsql --db-host=postgres # -vvv
@@ -79,4 +71,4 @@ moodle_plugin_ci:
 
   parallel:
     matrix:
-      - MOODLE_BRANCH: [MOODLE_405_STABLE, MOODLE_500_STABLE]
+      - MOODLE_BRANCH: [MOODLE_500_STABLE]
