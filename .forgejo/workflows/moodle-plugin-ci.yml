@@ -108,9 +108,11 @@ jobs:
       - name: Behat features
         id: behat
         if: ${{ !cancelled() }}
-        run:
-          - php -S localhost:8000 -t moodle > /dev/null 2>&1 &
-          - moodle-plugin-ci behat --profile chrome
+        run: |
+          php -S localhost:8000 -t moodle > /dev/null 2>&1 &
+          moodle-plugin-ci behat --profile chrome
+        env:
+          MOODLE_BEHAT_WDHOST: "http://selenium:4444/wd/hub"
 
       - name: Upload Behat Faildump
         if: ${{ failure() && steps.behat.outcome == 'failure' }}
