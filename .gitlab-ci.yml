@@ -12,7 +12,7 @@ moodle_plugin_ci:
     MOODLE_DIR: "/var/www/html/moodle"
     MOODLE_BEHAT_WDHOST: "http://selenium-standalone-chrome:4444/wd/hub"
     MOODLE_START_BEHAT_SERVERS: "NO"
-    NODE_VERSION: "v22.14.0"
+    NODE_VERSION: "22"
     COMPOSER_CACHE_DIR: "$CI_PROJECT_DIR/.composer/cache"
     MOODLE_REPO: "https://gitlab-ci-token:${GROUP_READ_ONLY_TOKEN}@gitlab.uni-graz.at/715-scrum1/grp_moodle/moodle.git"
     NVM_VERSION: "v0.40.1"
