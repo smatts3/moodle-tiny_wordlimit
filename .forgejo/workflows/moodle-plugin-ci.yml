@@ -15,6 +15,8 @@ jobs:
         image: code.forgejo.org/oci/postgres:15
         env:
           POSTGRES_HOST_AUTH_METHOD: 'trust'
+      selenium:
+        image: selenium/standalone-chrome:4
 
     strategy:
       fail-fast: false
@@ -22,6 +24,11 @@ jobs:
         php: ['8.3']
         moodle-branch: ['MOODLE_405_STABLE']
         database: [pgsql]
+
+    env:
+      MOODLE_START_BEHAT_SERVERS: 'NO'
+      MOODLE_BEHAT_SELENIUM_IMAGE: 'selenium'
+      MOODLE_BEHAT_WDHOST: "http://selenium:4444/wd/hub"
 
     steps:
       - name: Check out repository code
