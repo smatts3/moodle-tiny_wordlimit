@@ -18,14 +18,14 @@
  * TinyMCE wordlimit plugin.
  *
  * @package   tiny_wordlimit
- * @copyright 2023 University of Graz
+ * @copyright 2025 University of Graz
  * @author    André Menrath <andre.menrath@uni-graz.at>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2025031900;
+$plugin->version   = 2025042800;
 $plugin->requires  = 2022111100;
 $plugin->component = 'tiny_wordlimit';
 $plugin->release   = '1.1.0';
