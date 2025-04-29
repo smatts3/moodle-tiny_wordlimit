@@ -54,4 +54,4 @@ jobs:
                                          --data-urlencode "vcsrepositoryurl=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" \
                                          --data-urlencode "vcstag=${TAGNAME}" \
                                          --data-urlencode "changelogurl=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commits/tag/${TAGNAME}" \
-                                         --data-urlencode "altdownloadurl=${ZIPURL}")
+                                         --data-urlencode "altdownloadurl=${ZIPURL}"
