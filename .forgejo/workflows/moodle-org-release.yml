@@ -45,7 +45,7 @@ jobs:
             exit 1
           fi
           ZIPURL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/archive/${TAGNAME}.zip"
-          echo ${ENDPOINT} --data-urlencode "wstoken=${TOKEN}" \
+          RESPONSE=$(${CURL} ${ENDPOINT} --data-urlencode "wstoken=${TOKEN}" \
                                          --data-urlencode "wsfunction=${FUNCTION}" \
                                          --data-urlencode "moodlewsrestformat=json" \
                                          --data-urlencode "frankenstyle=${PLUGIN}" \
@@ -54,4 +54,13 @@ jobs:
                                          --data-urlencode "vcsrepositoryurl=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" \
                                          --data-urlencode "vcstag=${TAGNAME}" \
                                          --data-urlencode "changelogurl=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commits/tag/${TAGNAME}" \
-                                         --data-urlencode "altdownloadurl=${ZIPURL}"
+                                         --data-urlencode "altdownloadurl=${ZIPURL}")
+          echo "response=${RESPONSE}" >> $GITHUB_OUTPUT
+
+      - name: Evaluate the response
+        id: evaluate-response
+        env:
+          RESPONSE: ${{ steps.add-version.outputs.response }}
+        run: |
+          jq <<< ${RESPONSE}
+          jq --exit-status ".id" <<< ${RESPONSE} > /dev/null
