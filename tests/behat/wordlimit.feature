@@ -1,6 +1,5 @@
 @editor_tiny @tiny @tiny_wordlimit
 Feature: TinyMCE wordlimit indicator in the statusbar
-  To add words count to Atto editor, I need to use the wordcount button.
 
   Background:
     And the following "courses" exist:
@@ -102,16 +101,33 @@ Feature: TinyMCE wordlimit indicator in the statusbar
       | activity   | name   | intro              | course | idnumber |
       | quiz       | Quiz 1 | Quiz 1 description | C1     | quiz1    |
     And the following "questions" exist:
-      | questioncategory | qtype | name   | questiontext                   | template | maxwordenabled | maxwordlimit |
-      | Test questions   | essay | essay1 | Write not more than 1337 words | editor   | 1              | 1337         |
+      | questioncategory | qtype | name   | questiontext                    | template | maxwordenabled | maxwordlimit |
+      | Test questions   | essay | essay1 | Write not more than 1337 words  | editor   | 1              | 1337         |
+      | Test questions   | essay | essay2 | Write as much as you want Nr1   | editor   | 0              |              |
+      | Test questions   | essay | essay3 | Write not more than 1234 words  | editor   | 1              | 1234         |
     And quiz "Quiz 1" contains the following questions:
       | question | page |
       | essay1   | 1    |
+      | essay2   | 1    |
+      | essay3   | 2    |
     And quiz "Quiz 1" contains the following sections:
       | heading   | firstslot | shuffle |
       | Section 1 | 1         | 0       |
+      | Section 2 | 3         | 0       |
     When I am on the "Quiz 1" "mod_quiz > Edit" page logged in as "teacher1"
     And I click on "Edit question essay1" "link"
     And I click on "Preview" "link"
     And I switch to "questionpreview" window
     Then I should see "Maximum word limit: 1337"
+    And I close all opened windows
+    When I am on the "Quiz 1" "mod_quiz > Edit" page logged in as "teacher1"
+    And I click on "Edit question essay2" "link"
+    And I click on "Preview" "link"
+    And I switch to "questionpreview" window
+    Then I should not see "Maximum word limit"
+    And I close all opened windows
+    When I am on the "Quiz 1" "mod_quiz > Edit" page logged in as "teacher1"
+    And I click on "Edit question essay3" "link"
+    And I click on "Preview" "link"
+    And I switch to "questionpreview" window
+    Then I should not see "Maximum word limit: 1234"
