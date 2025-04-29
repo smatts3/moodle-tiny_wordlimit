@@ -64,7 +64,9 @@ jobs:
           NVM_VERSION: 'v0.40.1'
 
       - name: Install moodle-plugin-ci
-        run: moodle-plugin-ci install --plugin ./plugin --db-type=pgsql --db-host=pgsql -vvv
+        run: |
+          export MOODLE_BEHAT_WWWROOT="http://$(grep "$HOSTNAME$" /etc/hosts | awk '{print $1}'):8000"
+          moodle-plugin-ci install --plugin ./plugin --db-type=pgsql --db-host=pgsql
         env:
           COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ secrets.OAUTH_TOKEN_GITHUB }}"}}'
           GITHUB_TOKEN: ${{ secrets.OAUTH_TOKEN_GITHUB }}
@@ -112,10 +114,8 @@ jobs:
         id: behat
         if: ${{ !cancelled() }}
         run: |
-          grep "$HOSTNAME$" /etc/hosts | awk '{print $1}'
-          echo $HOSTNAME
-          export MOODLE_BEHAT_WWWROOT="http://$IPADDRESS:8000"
-          php -S $IPADDRESS:8000 -t moodle > /dev/null 2>&1 &
+          cat moodle/config.php | grep behat
+          php -S $(grep "$HOSTNAME$" /etc/hosts | awk '{print $1}'):8000 -t moodle > /dev/null 2>&1 &
           moodle-plugin-ci behat --profile chrome
         env:
           MOODLE_BEHAT_WDHOST: "http://selenium:4444/wd/hub"
