@@ -52,7 +52,7 @@ Feature: TinyMCE wordlimit indicator in the statusbar
     Then I should see "Maximum word limit: 21" in the ".tox-statusbar" "css_element"
     Given I set the field "Online text" to multiline:
     """
-    <p>With this sentance the wordlimit of 21 is almost reached and I should see a visual indicator.</p>
+    <p>With this sentence the wordlimit of 21 is almost reached and I should see a visual indicator.</p>
     """
     Then I should see "Maximum word limit: 21" in the ".tox-statusbar" "css_element"
 
@@ -92,3 +92,26 @@ Feature: TinyMCE wordlimit indicator in the statusbar
     And I click on "Question 5" "link"
     And I wait until the page is ready
     Then I should see "Maximum word limit: 666"
+
+  @javascript
+  Scenario: Display maximum wordlimit in essay question preview
+    Given the following "question categories" exist:
+      | contextlevel | reference | name           |
+      | Course       | C1        | Test questions |
+    And the following "activities" exist:
+      | activity   | name   | intro              | course | idnumber |
+      | quiz       | Quiz 1 | Quiz 1 description | C1     | quiz1    |
+    And the following "questions" exist:
+      | questioncategory | qtype | name   | questiontext                   | template | maxwordenabled | maxwordlimit |
+      | Test questions   | essay | essay1 | Write not more than 1337 words | editor   | 1              | 1337         |
+    And quiz "Quiz 1" contains the following questions:
+      | question | page |
+      | essay1   | 1    |
+    And quiz "Quiz 1" contains the following sections:
+      | heading   | firstslot | shuffle |
+      | Section 1 | 1         | 0       |
+    When I am on the "Quiz 1" "mod_quiz > Edit" page logged in as "teacher1"
+    And I click on "Edit question essay1" "link"
+    And I click on "Preview" "link"
+    And I switch to "questionpreview" window
+    Then I should see "Maximum word limit: 1337"

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0] - 2025-04-28
+
+### Added
+
+- Compatibility with Moodle 4.5
+- Wordlimit indicator in Quiz-Previews
+
 ## [1.0.3] - 2024-10-23
 
 ### Added

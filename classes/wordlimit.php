@@ -17,48 +17,105 @@
 namespace tiny_wordlimit;
 
 use assign_submission_onlinetext;
+use context;
 use qtype_essay_question;
 
 /**
  * Tiny Wordlimit plugin class for detecting if wordlimits are present.
  *
  * @package    tiny_wordlimit
- * @copyright  2023 University of Graz
+ * @copyright  2025 University of Graz
  * @author     André Menrath <andre.menrath@uni-graz.at>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class wordlimit {
     /**
-     * Returns the wordlimits found on the current page.
-     * Within an quiz it returns the wordlimits for all question where the index is the
-     * question slot. Within an assignment the wordlimit is returned at index 1.
+     * Returns the word limits found on the current page.
      *
-     * @param context $context The context that the editor is used within
+     * Within an quiz it returns the wordlimits for all question where the index is the question slot.
+     * Within an assignment and essay question preview the wordlimit is returned at index 1.
+     *
+     * @param context $context The context in which the editor is used
      * @return array
      */
-    public static function detect_wordlimits_on_page($context) {
-        global $attemptobj, $assign, $slots;
-        // TODO: use context and page path as well to make this more bullet proof.
+    public static function detect_wordlimits_on_page($context): array {
         unset($context);
+
+        // Check each case in order, returning as soon as we find a match.
+        if ($wordlimits = self::get_quiz_attempt_wordlimits()) {
+            return $wordlimits;
+        }
+
+        if ($wordlimit = self::get_question_preview_wordlimit()) {
+            return [1 => $wordlimit];
+        }
+
+        if ($wordlimit = self::get_assignment_wordlimit()) {
+            return [1 => $wordlimit];
+        }
+
+        return [];
+    }
+
+    /**
+     * Retrieves word limits for all questions on a page of a quiz attempt.
+     *
+     * @return array|null Returns word limits if applicable, otherwise null
+     */
+    private static function get_quiz_attempt_wordlimits(): ?array {
+        global $attemptobj, $slots;
+
+        if (!$attemptobj || !$slots) {
+            return null;
+        }
+
         $wordlimits = [];
-        // Get wordlimits for a quiz.
-        if ($attemptobj && $slots) {
-            // We don't have access to which question the editor is bound to, so we get the wordlimits for all slots on this page.
-            foreach ($slots as $slot) {
-                $question = $attemptobj->get_question_attempt($slot)->get_question(false);
-                if ($question instanceof qtype_essay_question) {
-                    $wordlimits[$slot] = $question->maxwordlimit;
-                }
+        foreach ($slots as $slot) {
+            $question = $attemptobj->get_question_attempt($slot)->get_question(false);
+            if ($question instanceof qtype_essay_question) {
+                $wordlimits[$slot] = $question->maxwordlimit;
             }
         }
-        // Get wordlimit for an online submission within an assignment.
-        if ($assign) {
-            $assignment = $assign->get_submission_plugin_by_type('onlinetext');
-            if ($assignment instanceof assign_submission_onlinetext && $assignment->get_config('wordlimitenabled')) {
-                $wordlimit = $assignment->get_config('wordlimit');
-                $wordlimits[1] = $wordlimit;
-            }
+
+        return !empty($wordlimits) ? $wordlimits : null;
+    }
+
+    /**
+     * Retrieves the word limit for a previewed essay question.
+     *
+     * @return int|null Returns word limits if applicable, otherwise null
+     */
+    private static function get_question_preview_wordlimit(): ?int {
+        global $PAGE, $question;
+
+        if ($PAGE->pagetype !== 'question-bank-previewquestion-preview') {
+            return null;
         }
-        return $wordlimits;
+
+        if ($question instanceof qtype_essay_question && property_exists($question, 'maxwordlimit')) {
+            return $question->maxwordlimit;
+        }
+
+        return null;
+    }
+
+    /**
+     * Retrieves the word limit for an assignment submission.
+     *
+     * @return int|null Returns word limits if applicable, otherwise null
+     */
+    private static function get_assignment_wordlimit(): ?int {
+        global $assign;
+
+        if (!$assign) {
+            return null;
+        }
+
+        $assignment = $assign->get_submission_plugin_by_type('onlinetext');
+        if ($assignment instanceof assign_submission_onlinetext && $assignment->get_config('wordlimitenabled')) {
+            return (int) $assignment->get_config('wordlimit');
+        }
+
+        return null;
     }
 }
