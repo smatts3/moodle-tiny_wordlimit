@@ -107,12 +107,9 @@ Feature: TinyMCE wordlimit indicator in the statusbar
     And quiz "Quiz 1" contains the following questions:
       | question | page |
       | essay1   | 1    |
-      | essay2   | 1    |
-      | essay3   | 2    |
     And quiz "Quiz 1" contains the following sections:
       | heading   | firstslot | shuffle |
       | Section 1 | 1         | 0       |
-      | Section 2 | 3         | 0       |
     When I am on the "Quiz 1" "mod_quiz > Edit" page logged in as "teacher1"
     And I click on "Edit question essay1" "link"
     And I click on "Preview" "link"
