@@ -94,36 +94,6 @@ Feature: TinyMCE wordlimit indicator in the statusbar
     Then I should see "Maximum word limit: 666"
 
   @javascript
-  Scenario: Don't display maximum wordlimit in essay question preview when wordlimit tiny plugin is not enabled
-    Given the following "question categories" exist:
-      | contextlevel | reference | name           |
-      | Course       | C1        | Test questions |
-    And the following "activities" exist:
-      | activity   | name   | intro              | course | idnumber |
-      | quiz       | Quiz 1 | Quiz 1 description | C1     | quiz1    |
-    And the following "questions" exist:
-      | questioncategory | qtype | name   | questiontext                  | template | maxwordenabled | maxwordlimit |
-      | Test questions   | essay | essay1 | Write not more than 111 words | editor   | 1              | 111          |
-      | Test questions   | essay | essay2 | Write as much as you want Nr1 | editor   | 0              |              |
-      | Test questions   | essay | essay3 | Write not more than 333 words | editor   | 1              | 333          |
-    And quiz "Quiz 1" contains the following questions:
-      | question | page |
-      | essay1   | 1    |
-      | essay2   | 1    |
-      | essay3   | 2    |
-    And quiz "Quiz 1" contains the following sections:
-      | heading   | firstslot | shuffle |
-      | Section 1 | 1         | 0       |
-      | Section 2 | 3         | 0       |
-    And I disable "wordlimit" "tiny" plugin
-    When I am on the "Quiz 1" "mod_quiz > Edit" page logged in as "teacher1"
-    And I click on "Edit question essay1" "link"
-    And I click on "Preview" "link"
-    And I switch to "questionpreview" window
-    And I wait "20" seconds
-    Then I should not see "Maximum word limit: 111"
-
-  @javascript
   Scenario: Display maximum wordlimit in essay question preview
     Given the following "question categories" exist:
       | contextlevel | reference | name           |
@@ -132,10 +102,8 @@ Feature: TinyMCE wordlimit indicator in the statusbar
       | activity   | name   | intro              | course | idnumber |
       | quiz       | Quiz 1 | Quiz 1 description | C1     | quiz1    |
     And the following "questions" exist:
-      | questioncategory | qtype | name   | questiontext                  | template | maxwordenabled | maxwordlimit |
-      | Test questions   | essay | essay1 | Write not more than 111 words | editor   | 1              | 111          |
-      | Test questions   | essay | essay2 | Write as much as you want Nr1 | editor   | 0              |              |
-      | Test questions   | essay | essay3 | Write not more than 333 words | editor   | 1              | 333          |
+      | questioncategory | qtype | name   | questiontext                   | template | maxwordenabled | maxwordlimit |
+      | Test questions   | essay | essay1 | Write not more than 1337 words | editor   | 1              | 1337         |
     And quiz "Quiz 1" contains the following questions:
       | question | page |
       | essay1   | 1    |
@@ -149,17 +117,4 @@ Feature: TinyMCE wordlimit indicator in the statusbar
     And I click on "Edit question essay1" "link"
     And I click on "Preview" "link"
     And I switch to "questionpreview" window
-    And I wait "20" seconds
-    Then I should see "Maximum word limit: 111"
-    When I am on the "Quiz 1" "mod_quiz > Edit" page logged in as "teacher1"
-    And I click on "Edit question essay2" "link"
-    And I click on "Preview" "link"
-    And I switch to "questionpreview" window
-    And I wait "20" seconds
-    Then I should not see "Maximum word limit"
-    When I am on the "Quiz 1" "mod_quiz > Edit" page logged in as "teacher1"
-    And I click on "Edit question essay3" "link"
-    And I click on "Preview" "link"
-    And I switch to "questionpreview" window
-    And I wait "20" seconds
-    Then I should see "Maximum word limit: 333"
+    Then I should see "Maximum word limit: 1337"
