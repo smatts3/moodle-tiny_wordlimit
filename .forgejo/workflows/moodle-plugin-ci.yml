@@ -112,7 +112,8 @@ jobs:
         id: behat
         if: ${{ !cancelled() }}
         run: |
-          export IPADDRESS=`grep "$HOSTNAME$" /etc/hosts | awk '{print $1}'`
+          grep "$HOSTNAME$" /etc/hosts | awk '{print $1}'
+          echo $HOSTNAME
           export MOODLE_BEHAT_WWWROOT="http://$IPADDRESS:8000"
           php -S $IPADDRESS:8000 -t moodle > /dev/null 2>&1 &
           moodle-plugin-ci behat --profile chrome
