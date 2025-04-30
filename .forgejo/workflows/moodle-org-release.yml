@@ -9,7 +9,7 @@ name: Releasing in the moodle.org plugins directory
 on:
   push:
     tags:
-      - t*
+      - v*
 
   workflow_dispatch:
     inputs:
