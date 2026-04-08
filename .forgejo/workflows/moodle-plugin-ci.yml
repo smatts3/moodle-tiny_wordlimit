@@ -18,11 +18,9 @@ jobs:
       selenium:
         image: selenium/standalone-chrome:4
       webserver:
-        image: php:8.4-cli
-        working_dir: /moodle
+        image: php:8.4-apache
         volumes:
-          - ${{ forgejo.workspace }}/moodle:/moodle:ro
-        command: php -S 0.0.0.0:8000
+          - ${{ forgejo.workspace }}/moodle:/var/www/html:ro
 
     strategy:
       fail-fast: false
@@ -35,7 +33,7 @@ jobs:
       MOODLE_START_BEHAT_SERVERS: 'NO'
       MOODLE_BEHAT_SELENIUM_IMAGE: 'selenium'
       MOODLE_BEHAT_WDHOST: "http://selenium:4444/wd/hub"
-      MOODLE_BEHAT_WWWROOT: "http://webserver:8000"
+      MOODLE_BEHAT_WWWROOT: "http://webserver"
       NVM_VERSION: 'v0.40.4'
 
     steps:
