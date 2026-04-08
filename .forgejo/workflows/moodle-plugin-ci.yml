@@ -17,6 +17,12 @@ jobs:
           POSTGRES_HOST_AUTH_METHOD: 'trust'
       selenium:
         image: selenium/standalone-chrome:4
+      webserver:
+        image: php:8.4-cli
+        working_dir: /moodle
+        volumes:
+          - ${{ forgejo.workspace }}/moodle:/moodle:ro
+        command: php -S 0.0.0.0:8000
 
     strategy:
       fail-fast: false
@@ -29,7 +35,8 @@ jobs:
       MOODLE_START_BEHAT_SERVERS: 'NO'
       MOODLE_BEHAT_SELENIUM_IMAGE: 'selenium'
       MOODLE_BEHAT_WDHOST: "http://selenium:4444/wd/hub"
-      NVM_VERSION: 'v0.40.3'
+      MOODLE_BEHAT_WWWROOT: "http://webserver:8000"
+      NVM_VERSION: 'v0.40.4'
 
     steps:
       - name: Check out repository code
@@ -113,11 +120,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           echo "\$CFG->behat_increasetimeout = 3;" >> moodle/config.php
-          php -S localhost:8000 -t moodle > /dev/null 2>&1 &
-          sleep 2
           moodle-plugin-ci behat --profile chrome
-        env:
-          MOODLE_BEHAT_WDHOST: "http://selenium:4444/wd/hub"
 
       - name: Upload Behat Faildump
         if: ${{ failure() && steps.behat.outcome == 'failure' }}
