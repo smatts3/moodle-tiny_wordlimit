@@ -113,11 +113,18 @@ jobs:
         if: ${{ !cancelled() }}
         run: moodle-plugin-ci phpunit --fail-on-warning
 
-      - name: Debug - Check webserver connectivity
+      - name: Debug webserver mount
         run: |
-          echo "Testing webserver service..."
-          curl -v http://webserver || true
-          curl -v http://webserver/index.php || true
+          echo "Checking workspace path:"
+          ls -la ${{ forgejo.workspace }}/
+
+          echo ""
+          echo "Checking moodle path:"
+          ls -la ${{ forgejo.workspace }}/moodle/ | head -20
+
+          echo ""
+          echo "Checking what webserver sees:"
+          docker exec $(docker ps --filter "name=webserver" -q) ls -la /var/www/html/ | head -20
 
       - name: Behat features
         id: behat
