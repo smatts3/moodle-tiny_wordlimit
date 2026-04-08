@@ -115,6 +115,19 @@ jobs:
         if: ${{ !cancelled() }}
         run: moodle-plugin-ci phpunit --fail-on-warning
 
+      - name: Debug - Check webserver connectivity
+        run: |
+          echo "Testing webserver service..."
+          curl -v http://webserver:8000 || true
+
+          echo ""
+          echo "Checking DNS resolution..."
+          nslookup webserver || getent hosts webserver || true
+
+          echo ""
+          echo "Checking if service container is running..."
+          docker ps || true
+
       - name: Behat features
         id: behat
         if: ${{ !cancelled() }}
