@@ -116,7 +116,7 @@ jobs:
       - name: Debug - Check webserver connectivity
         run: |
           echo "Testing webserver service..."
-          curl -v http://webserver:8000 || true
+          curl -v http://webserver || true
 
           echo ""
           echo "Checking DNS resolution..."
