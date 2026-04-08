@@ -18,7 +18,7 @@ jobs:
       selenium:
         image: selenium/standalone-chrome:4
       webserver:
-        image: php:8.4-apache
+        image: moodlehq/moodle-php-apache:8.4
         volumes:
           - ${{ forgejo.workspace }}/moodle:/var/www/html:ro
 
@@ -117,14 +117,7 @@ jobs:
         run: |
           echo "Testing webserver service..."
           curl -v http://webserver || true
-
-          echo ""
-          echo "Checking DNS resolution..."
-          nslookup webserver || getent hosts webserver || true
-
-          echo ""
-          echo "Checking if service container is running..."
-          docker ps || true
+          curl -v http://webserver/index.php || true
 
       - name: Behat features
         id: behat
