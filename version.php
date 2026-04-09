@@ -28,6 +28,6 @@ defined('MOODLE_INTERNAL') || die();
 $plugin->version   = 2025043000;
 $plugin->requires  = 2022111100;
 $plugin->component = 'tiny_wordlimit';
-$plugin->release   = '1.1.0';
+$plugin->release   = '1.1.1';
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->supported = [501, 501];
+$plugin->supported = [405, 501];

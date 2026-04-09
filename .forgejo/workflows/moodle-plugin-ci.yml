@@ -21,8 +21,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.4']
-        moodle-branch: ['MOODLE_405_STABLE', 'MOODLE_500_STABLE', 'MOODLE_501_STABLE']
+        include:
+          - php: '8.3'
+            moodle-branch: 'MOODLE_405_STABLE'
+          - php: '8.4'
+            moodle-branch: 'MOODLE_500_STABLE'
+          - php: '8.4'
+            moodle-branch: 'MOODLE_501_STABLE'
+
 
     env:
       MOODLE_START_BEHAT_SERVERS: 'NO'
@@ -70,11 +76,6 @@ jobs:
             echo "JOB_CONTAINER_IP=$job_container_ip"
             echo "MOODLE_BEHAT_WWWROOT=http://$job_container_ip:$MOODLE_BEHAT_PORT"
           } >>"$FORGEJO_ENV"
-
-      - name: Debug MOODLE_BEHAT_WWWROOT env
-        run: |
-          echo "Using MOODLE_BEHAT_WWWROOT=$MOODLE_BEHAT_WWWROOT"
-          echo "Using JOB_CONTAINER_IP=$JOB_CONTAINER_IP"
 
       - name: Install moodle-plugin-ci
         run: moodle-plugin-ci install --plugin ./plugin --db-type=pgsql --db-host=pgsql
