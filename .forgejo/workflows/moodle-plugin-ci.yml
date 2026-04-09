@@ -17,10 +17,6 @@ jobs:
           POSTGRES_HOST_AUTH_METHOD: 'trust'
       selenium:
         image: selenium/standalone-chrome:4
-      webserver:
-        image: moodlehq/moodle-php-apache:8.4
-        volumes:
-          - ${{ forgejo.workspace }}/moodle:/var/www/html:ro
 
     strategy:
       fail-fast: false
@@ -33,7 +29,6 @@ jobs:
       MOODLE_START_BEHAT_SERVERS: 'NO'
       MOODLE_BEHAT_SELENIUM_IMAGE: 'selenium'
       MOODLE_BEHAT_WDHOST: "http://selenium:4444/wd/hub"
-      MOODLE_BEHAT_WWWROOT: "http://webserver"
       NVM_VERSION: 'v0.40.4'
 
     steps:
@@ -67,6 +62,12 @@ jobs:
         env:
           COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ secrets.OAUTH_TOKEN_GITHUB }}"}}'
           GITHUB_TOKEN: ${{ secrets.OAUTH_TOKEN_GITHUB }}
+
+      - name: Detect job container name and set MOODLE_BEHAT_WWWROOT
+        run: echo "MOODLE_BEHAT_WWWROOT=http://$HOSTNAME:8000" >> "$FORGEJO_ENV"
+
+      - name: Debug MOODLE_BEHAT_WWWROOT env
+        run: echo "Using MOODLE_BEHAT_WWWROOT=$MOODLE_BEHAT_WWWROOT"
 
       - name: Install moodle-plugin-ci
         run: moodle-plugin-ci install --plugin ./plugin --db-type=pgsql --db-host=pgsql
@@ -113,24 +114,13 @@ jobs:
         if: ${{ !cancelled() }}
         run: moodle-plugin-ci phpunit --fail-on-warning
 
-      - name: Debug webserver mount
-        run: |
-          echo "Checking workspace path:"
-          ls -la ${{ forgejo.workspace }}/
-
-          echo ""
-          echo "Checking moodle path:"
-          ls -la ${{ forgejo.workspace }}/moodle/ | head -20
-
-          echo ""
-          echo "Checking what webserver sees:"
-          docker exec $(docker ps --filter "name=webserver" -q) ls -la /var/www/html/ | head -20
-
       - name: Behat features
         id: behat
         if: ${{ !cancelled() }}
         run: |
           echo "\$CFG->behat_increasetimeout = 3;" >> moodle/config.php
+          php -S 0.0.0.0:8000 -t moodle > /dev/null 2>&1 &
+          sleep 2
           moodle-plugin-ci behat --profile chrome
 
       - name: Upload Behat Faildump
