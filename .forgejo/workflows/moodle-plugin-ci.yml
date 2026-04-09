@@ -68,7 +68,7 @@ jobs:
           {
             job_container_ip=$(hostname -I | awk '{print $1}')
             echo "JOB_CONTAINER_IP=$job_container_ip"
-            echo "MOODLE_BEHAT_WWWROOT=http://test__pgsql__moodle_501_stable__8_4_ip:8000"
+            echo "MOODLE_BEHAT_WWWROOT=http://test__pgsql__moodle_501_stable__8_4_:8000"
           } >>"$FORGEJO_ENV"
 
       - name: Debug MOODLE_BEHAT_WWWROOT env
