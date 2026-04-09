@@ -22,13 +22,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - php: '8.3'
-            moodle-branch: 'MOODLE_405_STABLE'
-          - php: '8.4'
-            moodle-branch: 'MOODLE_500_STABLE'
-          - php: '8.4'
-            moodle-branch: 'MOODLE_501_STABLE'
-
+          - moodle-branch: 'MOODLE_405_STABLE'
+            php: '8.3'
+            webserver-root: 'moodle'
+          - moodle-branch: 'MOODLE_500_STABLE'
+            php: '8.4'
+            webserver-root: 'moodle'
+          - moodle-branch: 'MOODLE_501_STABLE'
+            php: '8.4'
+            webserver-root: 'moodle/public'
 
     env:
       MOODLE_START_BEHAT_SERVERS: 'NO'
@@ -126,7 +128,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           echo "\$CFG->behat_increasetimeout = 3;" >> moodle/config.php
-          php -S "$JOB_CONTAINER_IP:$MOODLE_BEHAT_PORT" -t moodle/public > /dev/null 2>&1 &
+          php -S "$JOB_CONTAINER_IP:$MOODLE_BEHAT_PORT" -t {{ matrix.moodle-webserver-root }} > /dev/null 2>&1 &
           sleep 2
           moodle-plugin-ci behat --profile chrome
 
