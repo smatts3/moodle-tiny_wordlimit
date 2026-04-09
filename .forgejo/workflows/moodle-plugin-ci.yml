@@ -28,6 +28,7 @@ jobs:
       MOODLE_START_BEHAT_SERVERS: 'NO'
       MOODLE_BEHAT_SELENIUM_IMAGE: 'selenium'
       MOODLE_BEHAT_WDHOST: "http://selenium:4444/wd/hub"
+      MOODLE_BEHAT_PORT: '8000'
       NVM_VERSION: 'v0.40.4'
 
     steps:
@@ -65,9 +66,8 @@ jobs:
       - name: Detect job container name and set MOODLE_BEHAT_WWWROOT
         run: |
           {
-            job_container_ip=$(hostname -I | awk '{print $1}')
-            echo "JOB_CONTAINER_IP=$job_container_ip"
-            echo "MOODLE_BEHAT_WWWROOT=http://test__moodle_501_stable__8_4_:8000"
+            echo "JOB_CONTAINER_IP=$(hostname -I | awk '{print $1}')
+            echo "MOODLE_BEHAT_WWWROOT=http://$JOB_CONTAINER_IP:$MOODLE_BEHAT_PORT"
           } >>"$FORGEJO_ENV"
 
       - name: Debug MOODLE_BEHAT_WWWROOT env
@@ -124,8 +124,8 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           echo "\$CFG->behat_increasetimeout = 3;" >> moodle/config.php
-          php -S test__moodle_501_stable__8_4_:8000 -t moodle/public > /dev/null 2>&1 &
-          sleep 5
+          php -S "$JOB_CONTAINER_IP:$MOODLE_BEHAT_PORT" -t moodle/public > /dev/null 2>&1 &
+          sleep 2
           moodle-plugin-ci behat --profile chrome
 
       - name: Upload Behat Faildump
