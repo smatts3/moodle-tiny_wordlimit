@@ -64,7 +64,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.OAUTH_TOKEN_GITHUB }}
 
       - name: Detect job container name and set MOODLE_BEHAT_WWWROOT
-        run: echo "MOODLE_BEHAT_WWWROOT=http://test:8000" >> "$FORGEJO_ENV"
+        run: |
+          {
+            job_container_ip=$(hostname -I | awk '{print $1}')
+            echo "JOB_IP=$job_container_ip"
+            echo "MOODLE_BEHAT_WWWROOT=http://$job_container_ip:8000"
+          } >>"$FORGEJO_ENV"
 
       - name: Debug MOODLE_BEHAT_WWWROOT env
         run: echo "Using MOODLE_BEHAT_WWWROOT=$MOODLE_BEHAT_WWWROOT"
