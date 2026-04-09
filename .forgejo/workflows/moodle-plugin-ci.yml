@@ -66,8 +66,9 @@ jobs:
       - name: Detect job container name and set MOODLE_BEHAT_WWWROOT
         run: |
           {
-            echo "JOB_CONTAINER_IP=$(hostname -I | awk '{print $1}')"
-            echo "MOODLE_BEHAT_WWWROOT=http://$JOB_CONTAINER_IP:$MOODLE_BEHAT_PORT"
+            job_container_ip=$(hostname -I | awk '{print $1}')
+            echo "JOB_CONTAINER_IP=$job_container_ip"
+            echo "MOODLE_BEHAT_WWWROOT=http://$job_container_ip:$MOODLE_BEHAT_PORT"
           } >>"$FORGEJO_ENV"
 
       - name: Debug MOODLE_BEHAT_WWWROOT env
