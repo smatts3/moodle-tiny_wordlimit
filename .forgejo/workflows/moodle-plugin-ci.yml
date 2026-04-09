@@ -77,7 +77,7 @@ jobs:
           echo "Using JOB_CONTAINER_IP=$JOB_CONTAINER_IP"
 
       - name: Install moodle-plugin-ci
-        run: moodle-plugin-ci install --plugin ./plugin --db-type=pgsql --db-host=pgsql
+        run: moodle-plugin-ci install --plugin ./plugin --db-type=pgsql --db-host=pgsql -vvv
         env:
           COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ secrets.OAUTH_TOKEN_GITHUB }}"}}'
           GITHUB_TOKEN: ${{ secrets.OAUTH_TOKEN_GITHUB }}
