@@ -71,4 +71,4 @@ moodle_plugin_ci:
 
   parallel:
     matrix:
-      - MOODLE_BRANCH: [MOODLE_500_STABLE]
+      - MOODLE_BRANCH: [MOODLE_500_STABLE, MOODLE_501_STABLE]
