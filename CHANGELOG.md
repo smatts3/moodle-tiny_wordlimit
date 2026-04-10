@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [1.1.1] - 2026-04-10
+
+### Added
+
+- Compatibility with Moodle 5.1
+
+### Changed
+
+- Removed support for end-of-life Moodle versions (4.1 - 4.4)
+
 ## [1.1.0] - 2025-04-28
 
 ### Added
