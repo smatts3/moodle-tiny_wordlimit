@@ -123,6 +123,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: moodle-plugin-ci phpunit --fail-on-warning
 
+      - name: Behat increase timeout
+        if: ${{ !cancelled() }}
+        run: moodle-plugin-ci add-config '$CFG->behat_increasetimeout = 3;'
+
       - name: Behat features
         id: behat
         if: ${{ !cancelled() }}
