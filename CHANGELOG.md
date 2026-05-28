@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Compatibility with Moodle 5.2
 - Compatibility of the source code with the [REUSE specification](https://reuse.software)
 
 ## [1.1.2] - 2026-05-06
