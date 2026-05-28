@@ -42,6 +42,7 @@ moodle_plugin_ci:
   services:
     - name: selenium/standalone-chrome:4
       alias: selenium
+      shm_size: 2gb
     - name: $POSTGRES_IMAGE
       alias: db
 
