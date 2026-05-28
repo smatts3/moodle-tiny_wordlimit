@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Added
+
+- Compatibility of the source code with the [REUSE specification](https://reuse.software)
+
+## [1.1.2] - 2026-05-06
+
+### Added
+
+- Setting to configure whether to use experimental features that depend on future additional party plugins.
+
 ## [1.1.1] - 2026-04-10
 
 ### Added

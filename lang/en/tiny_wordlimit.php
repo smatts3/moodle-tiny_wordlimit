@@ -17,6 +17,9 @@
 /**
  * Strings for TinyMCE wordlimit plugin.
  *
+ * SPDX-FileCopyrightText: 2026 University of Graz <andre.menrath@uni-graz.at>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
  * @package   tiny_wordlimit
  * @copyright 2022 University of Graz
  * @author    André Menrath <andre.menrath@uni-graz.at>

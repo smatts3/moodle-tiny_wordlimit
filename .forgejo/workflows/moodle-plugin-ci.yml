@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 University of Graz <andre.menrath@uni-graz.at>
+# SPDX-License-Identifier: CC0-1.0
+
 name: Moodle Plugin CI
 
 on:

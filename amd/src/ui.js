@@ -16,6 +16,9 @@
 /**
  * User interface functionality for the word limit plugin for the Moodle TinyMCE 6 editor.
  *
+ * SPDX-FileCopyrightText: 2026 University of Graz <andre.menrath@uni-graz.at>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
  * @module    tiny_wordlimit/ui
  * @copyright 2023 University of Graz
  * @author    André Menrath <andre.menrath@uni-graz.at>

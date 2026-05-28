@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 University of Graz <andre.menrath@uni-graz.at>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 @editor_tiny @tiny @tiny_wordlimit
 Feature: TinyMCE wordlimit indicator in the statusbar
   To add words count to Atto editor, I need to use the wordcount button.

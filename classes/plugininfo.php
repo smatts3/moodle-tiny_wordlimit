@@ -25,6 +25,9 @@ use tiny_wordlimit\wordlimit;
 /**
  * Tiny Wordlimit plugin.
  *
+ * SPDX-FileCopyrightText: 2026 University of Graz <andre.menrath@uni-graz.at>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
  * @package    tiny_wordlimit
  * @copyright  2023 University of Graz
  * @author     André Menrath <andre.menrath@uni-graz.at>
@@ -75,6 +78,7 @@ class plugininfo extends plugin implements plugin_with_configuration {
 
         if ($editor) {
             $wordlimits = wordlimit::detect_wordlimits_on_page($context);
+
             // Using an object cause the tiny editor register option for arrays doesn't accept indexes other than [0..i].
             $configuration['wordLimits'] = (object) $wordlimits;
         }

@@ -1,0 +1,19 @@
+version = 1
+SPDX-PackageName = "Moodle – Tiny Wordlimit"
+SPDX-PackageSupplier = "University of Graz <andre.menrath@uni-graz.at>"
+SPDX-PackageDownloadLocation = "https://moodle.org/plugins/tiny_wordlimit"
+
+[[annotations]]
+path = "amd/build/**"
+SPDX-FileCopyrightText = "2026 University of Graz <andre.menrath@uni-graz.at>"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = "CHANGELOG.md"
+SPDX-FileCopyrightText = "2026 University of Graz <andre.menrath@uni-graz.at>"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = "composer.json"
+SPDX-FileCopyrightText = "2026 University of Graz <andre.menrath@uni-graz.at>"
+SPDX-License-Identifier = "CC0-1.0"

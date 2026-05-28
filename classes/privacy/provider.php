@@ -14,19 +14,13 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-/**
- * Privacy Subsystem implementation for the Wordlimit plugin for TinyMCE.
- *
- * @package    tiny_wordlimit
- * @copyright  2023 University of Graz
- * @author     André Menrath <andre.menrath@uni-graz.at>
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */
-
 namespace tiny_wordlimit\privacy;
 
 /**
  * Privacy Subsystem implementation for the Wordlimit plugin for TinyMCE.
+ *
+ * SPDX-FileCopyrightText: 2026 University of Graz <andre.menrath@uni-graz.at>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * @package    tiny_wordlimit
  * @copyright  2023 University of Graz
@@ -35,7 +29,7 @@ namespace tiny_wordlimit\privacy;
  */
 class provider implements \core_privacy\local\metadata\null_provider {
     /**
-     * Return basically nothing, cause this plugin does not store any data.
+     * Returns stringid of a text explaining that this plugin stores no personal data.
      *
      * @return string
      */

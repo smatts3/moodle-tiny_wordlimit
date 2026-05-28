@@ -1,3 +1,6 @@
+/* SPDX-FileCopyrightText: 2026 University of Graz <andre.menrath@uni-graz.at>
+SPDX-License-Identifier: GPL-3.0-or-later */
+
 div.tox.tox-tinymce div.tox-statusbar div.tox-statusbar__text-container div.tox-statusbar__wordlimit {
     padding-left: 5px;
     border-left: 1px solid #ccc;
