@@ -3,3 +3,4 @@
 
 .gitlab-ci-local
 .gitlab-ci-local-env
+.gitlab-ci-local-variables.yml
