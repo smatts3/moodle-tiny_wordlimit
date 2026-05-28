@@ -27,3 +27,4 @@
  */
 
 $string['pluginname'] = 'TinyMCE Word Limit';
+$string['privacy:metadata'] = 'The Tiny WordLimit plugin does not store any personal data.';
